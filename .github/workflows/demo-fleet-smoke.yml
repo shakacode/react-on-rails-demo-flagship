@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   smoke:
-    uses: shakacode/react_on_rails/.github/workflows/demo-fleet-smoke.yml@f54375a4d13c464843339232cc4d61cf955c712b
+    uses: shakacode/react_on_rails/.github/workflows/demo-fleet-smoke.yml@6898d6cdf2cf8d3b1e7c498247190302cf4eadca
     with:
       ruby-version: "3.4.9"
       node-version: "22.12.0"
