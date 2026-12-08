@@ -29,7 +29,7 @@ allows same-GVC internal traffic so Rails can reach
 
 ```bash
 npm i -g @controlplane/cli
-gem install cpflow -v 6.0.1
+gem install cpflow -v 6.2.0
 cpln login
 ```
 
