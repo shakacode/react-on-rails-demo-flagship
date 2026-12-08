@@ -43,9 +43,9 @@ jobs:
         with:
           node-version: '22.12.0'
           cache: npm
-      - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
-          ruby-version: '3.4.9'
+          ruby-version: '3.4.13'
       - name: Install browser and Control Plane tooling
         run: npm ci && npx playwright install --with-deps chromium && npm install --global @controlplane/cli@3.14.1
       - name: Wait for the exact hosted revision
