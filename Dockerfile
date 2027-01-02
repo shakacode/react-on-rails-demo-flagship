@@ -12,7 +12,7 @@
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
 ARG RUBY_VERSION=3.4.13
-ARG NODE_VERSION=22.12.0
+ARG NODE_VERSION=22.24.0
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here

@@ -103,8 +103,10 @@ images ending in the full PR SHA, their latest rollout must be ready, and
 `/__deployment` must report that SHA over the public URL. The existing browser
 suite then checks streamed HTML, hydration, persisted mutations, validation, and
 CSRF rejection. Screenshots, failure traces, and deployment metadata are uploaded
-as Actions artifacts. The automated gate applies to every PR; upgrades additionally
-require a manual browser visit and PR evidence as described in `AGENTS.md`.
+as Actions artifacts. The automated gate applies to every non-Dependabot PR
+(Dependabot PRs skip review-app deployment and hosted validation because they do
+not receive Actions secrets); upgrades additionally require a manual browser
+visit and PR evidence as described in `AGENTS.md`.
 The staging workflow runs the same verification after deployment; updating an
 image alone no longer completes the staging workflow successfully.
 

@@ -31,13 +31,14 @@ concurrency:
 
 jobs:
   deploy-review:
+    if: github.actor != 'dependabot[bot]'
     uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-review-app.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
     secrets:
       CPLN_TOKEN_STAGING: ${{ secrets.CPLN_TOKEN_STAGING }}
       DOCKER_BUILD_SSH_KEY: ${{ secrets.DOCKER_BUILD_SSH_KEY }}
   hosted-review:
     needs: deploy-review
-    if: always() && github.event_name == 'pull_request'
+    if: always() && github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     uses: ./.github/workflows/verify-hosted-app.yml
     with:
       deployment_succeeded: ${{ needs.deploy-review.result == 'success' }}
